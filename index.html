@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путь Модератора | v4nty_chat</title>
+    <style>
+        /* CSS СТИЛИ - Стиль Telegram Dark */
+        :root {
+            --bg-color: #17212b;
+            --text-color: #f5f5f5;
+            --primary-accent: #5288c1;
+            --secondary-bg: #242f3d;
+            --hover-color: #313e4f;
+            --quote-bg: rgba(82, 136, 193, 0.1);
+            --danger-color: #ff4d4d;
+            --success-color: #4caf50;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --trans: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--secondary-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInPage 0.8s forwards;
+        }
+
+        @keyframes fadeInPage {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Кнопки в начале */
+        .header-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: var(--primary-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--trans);
+            box-shadow: 0 4px 10px rgba(82, 136, 193, 0.2);
+        }
+
+        .btn:hover {
+            background-color: #619bd6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(82, 136, 193, 0.4);
+        }
+
+        /* Заголовки */
+        h1 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-accent);
+            border-radius: 2px;
+        }
+
+        /* Текст и списки */
+        p {
+            margin-bottom: 15px;
+            color: #b9c3cd;
+        }
+
+        strong {
+            color: white;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        li {
+            background-color: var(--hover-color);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-accent);
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        /* Цитаты и предупреждения */
+        .quote {
+            background-color: var(--quote-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid rgba(82, 136, 193, 0.2);
+            position: relative;
+        }
+
+        .quote p {
+            color: white;
+            font-style: italic;
+        }
+
+        .warning-box {
+            background-color: rgba(255, 77, 77, 0.1);
+            border: 1px solid var(--danger-color);
+            color: var(--danger-color);
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                border-radius: 10px;
+            }
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+            .header-links { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+        }
+
+        /* JavaScript Анимация появления */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Разделитель */
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #313e4f;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-links">
+        <a href="https://t.me/v4nty_chat" target="_blank" class="btn">💬 Чат</a>
+        <a href="https://t.me/v4nty_channel" target="_blank" class="btn">📢 Канал</a>
+        <a href="https://t.me/v4nty" target="_blank" class="btn">👑 Создатель чата</a>
+    </div>
+
+    <h1 class="reveal">Как стать модератором в чате: Полное руководство</h1>
+    
+    <p class="reveal">Стать модератором — это не просто получить «красный ник» или кнопку «забанить». Это ответственность за атмосферу и безопасность в сообществе. Если вы готовы следить за порядком и помогать участникам, вот подробная и понятная инструкция, как пройти этот путь.</p>
+    
+    <div class="quote reveal">
+        <p>Помните: Модерация — это прежде всего помощь сообществу, а не власть.</p>
+    </div>
+
+    <h2 class="reveal">1. Базовые требования к кандидату</h2>
+    <p class="reveal">Прежде чем подавать заявку, убедитесь, что вы соответствуете «золотому стандарту» активного участника:</p>
+    <ul>
+        <li class="reveal"><strong>Стаж в чате:</strong> Вы должны находиться в сообществе <strong>не менее 7 дней</strong>. Это минимальный срок, чтобы понять локальные мемы, тон общения и привыкнуть к аудитории.</li>
+        <li class="reveal"><strong>Активность:</strong> Модератор — это «лицо» чата. Вас должны знать. Регулярно участвуйте в обсуждениях, помогайте новичкам и поддерживайте позитивный настрой.</li>
+        <li class="reveal"><strong>Знание правил:</strong> Это база. Вы должны не просто «прочитать» правила, а знать их на 90–100%. Модератор, который сам нарушает устав, быстро теряет авторитет.</li>
+    </ul>
+
+    <h2 class="reveal">2. Испытательный срок: Проверка боем</h2>
+    <p class="reveal">Если ваша кандидатура одобрена, вы попадаете на <strong>испытательный срок</strong>. На этом этапе вы получаете базовые права модерации, но находитесь под пристальным наблюдением старшего состава.</p>
+    <p class="reveal">Ваши главные задачи: мониторинг чата, очистка от спама/флуда и умение вовремя погасить конфликт, не переходя на личности.</p>
+
+    <h2 class="reveal">3. Система выговоров и дисциплина</h2>
+    <p class="reveal">Ошибаться могут все, но системные нарушения недопустимы. В чате действует строгая система дисциплины:</p>
+    
+    <div class="reveal">
+        <strong style="color: var(--danger-color); font-size: 1.1em;">Правило четырех выговоров:</strong><br>
+        Если за время испытательного срока вы получаете <strong>4 выговора</strong> (за превышение полномочий или нарушение правил), вы снимаетесь с должности.
+        <br>
+        <div class="warning-box">
+            ⛔ Шанса снова подать заявку не будет в ближайшие 14 дней.
+        </div>
+    </div>
+
+    <h2 class="reveal">4. Карьерная лестница</h2>
+    <p class="reveal">При успешном прохождении испытательного срока, ваша роль будет постепенно повышаться:</p>
+    <ul>
+        <li class="reveal" style="border-color: var(--success-color);"><strong>Младший модератор</strong> (Начало пути)</li>
+        <li class="reveal">... → <strong>Модератор</strong></li>
+        <li class="reveal">... → <strong>Старший модератор</strong></li>
+        <li class="reveal">... → <strong>Старший администратор</strong> (Управление сообществом)</li>
+    </ul>
+
+    <hr class="reveal">
+
+    <p class="reveal" style="text-align: center; font-weight: 600; color: white;">
+        Продолжайте общаться, будьте вежливы и соблюдайте правила. <br>
+        <span style="color: var(--primary-accent);">Мы обязательно заметим вашу активность в чате!</span>
+    </p>
+
+</div>
+
+<script>
+    // JAVASCRIPT ДЛЯ ПЛАВНОЙ АНИМАЦИИ ПРИ ПРОКРУТКЕ
+    document.addEventListener("DOMContentLoaded", function() {
+        const reveals = document.querySelectorAll(".reveal");
+        const listItems = document.querySelectorAll("ul li");
+
+        function checkReveal() {
+            const triggerBottom = window.innerHeight * 0.85;
+
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < triggerBottom) {
+                    reveal.classList.add("active");
+                }
+            });
+
+            // Отдельная анимация для элементов списка (каскадом)
+            listItems.forEach((item, index) => {
+                const itemTop = item.getBoundingClientRect().top;
+                if (itemTop < triggerBottom) {
+                    setTimeout(() => {
+                        item.style.opacity = "1";
+                        item.style.transform = "translateX(0)";
+                    }, index * 100); // Задержка для каждого элемента
+                }
+            });
+        }
+
+        window.addEventListener("scroll", checkReveal);
+        checkReveal(); // Проверка при загрузке
+    });
+</script>
+
+</body>
+</html>
